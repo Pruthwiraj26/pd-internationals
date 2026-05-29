@@ -1,0 +1,428 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-[#000915] text-slate-100;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism Navbar */
+  .navbar-glass {
+    @apply bg-primary/80 backdrop-blur-md border-b border-white/10;
+  }
+
+  /* Glow effects */
+  .glow-gold {
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  }
+
+  .glow-border-gold {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+    @apply border border-gold/30 hover:border-gold/80 transition-colors duration-300;
+  }
+
+  /* Custom buttons */
+  .btn-gold {
+    @apply bg-gold text-primary font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-gold-light transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-gold/20 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply border-2 border-white/20 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 hover:border-white transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-gold/40 text-gold font-semibold px-6 py-3 rounded-lg hover:bg-gold/10 hover:border-gold transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* Custom Service/Product Card style */
+  .card-corporate {
+    @apply bg-slate-900/60 backdrop-blur-sm border border-white/5 rounded-xl p-6 transition-all duration-500 hover:border-gold/30 hover:shadow-xl hover:shadow-gold/5 hover:-translate-y-1;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050D18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E3E62;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Background Gradients */
+.bg-gradient-corporate {
+  background: linear-gradient(135deg, #0B192C 0%, #1E3E62 50%, #000915 100%);
+}
+
+.bg-gradient-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 100%);
+}
+
+/* --- Light Theme Overrides --- */
+.light-theme {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+body.light-theme {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+.light-theme section,
+.light-theme #about,
+.light-theme #services,
+.light-theme #products-section,
+.light-theme #shipping,
+.light-theme #why-choose-us,
+.light-theme #process,
+.light-theme #testimonials,
+.light-theme #contact,
+.light-theme main {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+/* Light Theme Cards & Containers (overrides any bg-primary, bg-slate, or arbitrary dark backgrounds) */
+.light-theme [class*="bg-primary"],
+.light-theme [class*="bg-slate-9"],
+.light-theme [class*="bg-slate-8"],
+.light-theme [class*="bg-[#000"] {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  color: #0F172A !important;
+}
+
+/* Specific translucent overlay overrides */
+.light-theme .bg-primary-dark\/90,
+.light-theme .bg-primary-dark\/85,
+.light-theme .bg-primary-dark\/80,
+.light-theme .bg-primary-dark\/95,
+.light-theme [class*="bg-slate-950/"] {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: #0F172A !important;
+}
+
+/* Card Corporate Style */
+.light-theme .card-corporate {
+  background-color: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
+}
+
+.light-theme .card-corporate h3,
+.light-theme .card-corporate span {
+  color: #0B192C !important;
+}
+
+.light-theme .card-corporate p,
+.light-theme .card-corporate li button {
+  color: #475569 !important;
+}
+
+/* Navbar overrides (keeps navbar transparent when unscrolled at the top) */
+.light-theme nav.bg-transparent {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.light-theme nav.bg-transparent span.text-white,
+.light-theme nav.bg-transparent button {
+  color: #F1F5F9 !important; /* Keep text white on dark cargo ship background */
+}
+
+.light-theme nav.bg-transparent button:hover,
+.light-theme nav.bg-transparent span.text-gold {
+  color: #D4AF37 !important; /* Keep original gold color */
+}
+
+.light-theme nav:not(.bg-transparent) {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light-theme nav:not(.bg-transparent) span.text-white,
+.light-theme nav:not(.bg-transparent) button {
+  color: #0F172A !important; /* Turn text dark slate when scrolled */
+}
+
+.light-theme nav:not(.bg-transparent) button:hover,
+.light-theme nav:not(.bg-transparent) span.text-gold {
+  color: #B08E22 !important;
+}
+
+.light-theme nav input {
+  background-color: #F1F5F9 !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0F172A !important;
+}
+
+.light-theme nav input::placeholder {
+  color: #94A3B8 !important;
+}
+
+.light-theme .absolute.top-full {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #0F172A !important;
+}
+
+.light-theme .absolute.top-full button {
+  color: #475569 !important;
+}
+
+.light-theme .absolute.top-full button:hover {
+  color: #B08E22 !important;
+}
+
+/* Inputs & Form controls */
+.light-theme input,
+.light-theme textarea,
+.light-theme select {
+  background-color: #F8FAFC !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+  color: #0F172A !important;
+}
+
+.light-theme input:focus,
+.light-theme textarea:focus,
+.light-theme select:focus {
+  border-color: #B08E22 !important;
+  background-color: #FFFFFF !important;
+}
+
+/* Service cards secondary icon backgrounds */
+.light-theme .bg-secondary {
+  background-color: #F1F5F9 !important;
+  color: #B08E22 !important;
+}
+
+.light-theme .group:hover .bg-secondary {
+  background-color: #D4AF37 !important;
+  color: #0B192C !important;
+}
+
+/* Text elements */
+.light-theme h1,
+.light-theme h2,
+.light-theme h3,
+.light-theme h4,
+.light-theme .text-white {
+  color: #0B192C !important;
+}
+
+.light-theme h1 span.text-transparent {
+  background: none !important;
+  -webkit-text-fill-color: #B08E22 !important;
+  color: #B08E22 !important;
+  text-shadow: none !important;
+}
+
+.light-theme p,
+.light-theme .text-slate-300,
+.light-theme .text-slate-400,
+.light-theme .text-slate-200 {
+  color: #475569 !important;
+}
+
+.light-theme .text-gold {
+  color: #B08E22 !important;
+}
+
+.light-theme .bg-gold\/10 {
+  background-color: rgba(176, 142, 34, 0.1) !important;
+  border-color: rgba(176, 142, 34, 0.3) !important;
+}
+
+.light-theme .border-white\/5,
+.light-theme .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Table styles */
+.light-theme table th {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+.light-theme table tr {
+  background-color: #FFFFFF !important;
+}
+
+.light-theme table tr:hover {
+  background-color: #F8FAFC !important;
+}
+
+.light-theme table td {
+  color: #475569 !important;
+}
+
+.light-theme table td p.text-white {
+  color: #0F172A !important;
+}
+
+.light-theme .bg-green-500\/10 {
+  background-color: rgba(34, 197, 94, 0.15) !important;
+}
+
+.light-theme .bg-gold\/10 {
+  background-color: rgba(212, 175, 55, 0.15) !important;
+}
+
+.light-theme .bg-purple-500\/10 {
+  background-color: rgba(168, 85, 247, 0.15) !important;
+}
+
+.light-theme .bg-blue-500\/10 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Keep Footer Dark for contrast */
+.light-theme footer {
+  background-color: #0B192C !important;
+  color: #94A3B8 !important;
+}
+
+.light-theme footer h4,
+.light-theme footer button,
+.light-theme footer span.text-white {
+  color: #FFFFFF !important;
+}
+
+.light-theme footer p {
+  color: #94A3B8 !important;
+}
+
+/* Map Routing Visual Enhancements */
+.map-label-hq {
+  fill: #FFFFFF;
+}
+
+.light-theme .map-label-hq {
+  fill: #0B192C !important;
+}
+
+@keyframes map-line-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.map-line-active {
+  stroke: #D4AF37;
+  stroke-width: 2px;
+  stroke-dasharray: 6 4;
+  animation: map-line-flow 1.2s infinite linear;
+  opacity: 1;
+}
+
+.map-line-inactive {
+  stroke: #D4AF37;
+  stroke-width: 1px;
+  stroke-dasharray: 4 4;
+  opacity: 0.15;
+  transition: opacity 0.3s ease;
+}
+
+.light-theme .map-line-inactive {
+  stroke: #B08E22 !important;
+  opacity: 0.22 !important;
+}
+
+/* Exempt the Hero section elements from light theme overrides to maintain high legibility over the dark cargo ship header image */
+.text-always-white,
+.light-theme .text-always-white,
+.light-theme #hero h1.text-always-white,
+.light-theme #hero h1 {
+  color: #FFFFFF !important;
+}
+
+.light-theme #hero h1 span.text-transparent {
+  background: linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.4) !important;
+}
+
+.light-theme #hero p {
+  color: #CBD5E1 !important; /* Keep light gray for body text */
+}
+
+.light-theme #hero .text-slate-300 {
+  color: #CBD5E1 !important;
+}
+
+.light-theme #hero .text-slate-400 {
+  color: #94A3B8 !important;
+}
+
+.light-theme #hero .text-gold {
+  color: #D4AF37 !important;
+}
+
+.light-theme #hero .bg-gold\/10 {
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  border-color: rgba(212, 175, 55, 0.3) !important;
+}
+
+.light-theme #hero .btn-outline {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #CBD5E1 !important;
+}
+
+.light-theme #hero .btn-outline:hover {
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+.light-theme #hero .btn-outline-gold {
+  border-color: rgba(212, 175, 55, 0.4) !important;
+  color: #D4AF37 !important;
+}
+
+.light-theme #hero .btn-outline-gold:hover {
+  border-color: #D4AF37 !important;
+  color: #FFFFFF !important;
+}
+
+/* Modal and Fade/Scale animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-up {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out forwards;
+}
+
+.animate-scale-up {
+  animation: scale-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}

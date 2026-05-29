@@ -1,0 +1,24 @@
+[
+  {
+    "id": "inq_1779889632577_l7433kq04",
+    "name": "Pruthwiraj Deepak Londhe",
+    "email": "pruthwirajlondhe2020@gmail.com",
+    "country": "India",
+    "productName": "Apple",
+    "quantity": "40",
+    "type": "export",
+    "message": "",
+    "createdAt": "2026-05-27T13:47:12.579Z"
+  },
+  {
+    "id": "inq_1779912697185_2i8lbqgpb",
+    "name": "Pruthwiraj Deepak Londhe",
+    "email": "pruthwirajlondhe2020@gmail.com",
+    "country": "India",
+    "productName": "Stemless Guntur Red Chilli",
+    "quantity": "100",
+    "type": "import",
+    "message": "emergency",
+    "createdAt": "2026-05-27T20:11:37.187Z"
+  }
+]
